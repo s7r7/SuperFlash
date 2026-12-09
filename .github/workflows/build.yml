@@ -1,0 +1,45 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk SuperFlash.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SuperFlash-apk
+          path: SuperFlash.apk
+
+      # نشر الـ APK في صفحة Releases لتنزيله مباشرة من الهاتف
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest -y --cleanup-tag || true
+          gh release create latest SuperFlash.apk \
+            --title "سوبر فلاش - آخر نسخة" \
+            --notes "بُنيت تلقائياً من آخر تعديل (${GITHUB_SHA::7})"

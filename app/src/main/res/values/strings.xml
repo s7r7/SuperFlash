@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">سوبر فلاش</string>
+    <string name="tile_label">سوبر فلاش</string>
+
+    <string name="info_levels">مستوى فلاش النظام: %1$d — أقصى مستوى للعتاد: %2$d</string>
+    <string name="info_no_levels">جهازك لا يسمح بالتحكم بدرجات السطوع، سيعمل الفلاش على مستوى واحد.</string>
+    <string name="no_flash">لم يتم العثور على فلاش في الجهاز</string>
+    <string name="torch_busy">تعذّر تشغيل الفلاش (قد تكون الكاميرا مستخدمة)</string>
+
+    <string name="section_torch">الفلاش</string>
+    <string name="torch_on">تشغيل الفلاش</string>
+    <string name="torch_off">إطفاء الفلاش</string>
+    <string name="level_label">السطوع: %1$d من %2$d</string>
+    <string name="max_boost">⚡ أقصى سطوع</string>
+
+    <string name="section_strobe">الوميض السريع</string>
+    <string name="strobe_start">تشغيل الوميض</string>
+    <string name="strobe_stop">إيقاف الوميض</string>
+    <string name="speed_label">السرعة: %1$d ومضة في الثانية</string>
+    <string name="strobe_hint">يستخدم الوميض نفس مستوى السطوع المختار بالأعلى</string>
+
+    <string name="level_label_root">التيار: %1$d من %2$d (≈ ملي أمبير)</string>
+    <string name="info_root">⚠️ وضع الروت فعّال — تحكم مباشر بالكيرنل، الحد الأقصى: %1$d</string>
+
+    <string name="section_root">وضع الروت (سطوع أعلى)</string>
+    <string name="root_switch">تحكم مباشر بالفلاش عبر الروت</string>
+    <string name="root_all_leds">تشغيل كل ليدات الفلاش معاً</string>
+    <string name="root_hint">يتجاوز حدود نظام الكاميرا ويصل لأقصى تيار يسمح به تعريف الليد في الكيرنل.</string>
+    <string name="root_checking">جارٍ طلب الروت وفحص الليدات…</string>
+    <string name="root_denied">❌ لم تُمنح صلاحية الروت. اسمح للتطبيق من Magisk / KernelSU ثم أعد المحاولة.</string>
+    <string name="root_no_nodes">لم أجد عقدة torch معروفة. العقد الموجودة:\n%1$s</string>
+    <string name="root_ok">✅ الليدات: %1$s\nالمفتاح: %2$s\n\nكل العقد:\n%3$s</string>
+    <string name="root_warn_title">تنبيه</string>
+    <string name="root_warn_msg">التشغيل على أقصى تيار لفترة طويلة يسخّن الليد والجهاز. لا تتركه يعمل بأقصى سطوع لدقائق طويلة متواصلة. هل تريد المتابعة؟</string>
+    <string name="root_warn_ok">متابعة</string>
+    <string name="cancel">إلغاء</string>
+</resources>
