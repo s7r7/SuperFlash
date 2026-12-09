@@ -42,4 +42,10 @@
     <string name="repair_unknown">لم أتعرف على triggers النظام. أعد تشغيل الهاتف وسيعود الفلاش.</string>
     <string name="open_app">فتح التطبيق الكامل</string>
     <string name="quick_label">⚡ فلاش كامل</string>
+    <string name="boost_switch">⚡ تقوية فلاش النظام لأقصى قوة</string>
+    <string name="boost_hint">عند التفعيل: أي تشغيل للمصباح من الهاتف (زر خفض الصوت، مركز التحكم، شاشة القفل) يُرفع تلقائياً لأقصى قوة عبر الروت، بدون فتح القفل.</string>
+    <string name="boost_on_toast">تم التفعيل. شغّل المصباح من اختصار الهاتف وسيعمل بأقصى قوة.</string>
+    <string name="boost_channel">تقوية الفلاش</string>
+    <string name="boost_notif_title">سوبر فلاش يعمل</string>
+    <string name="boost_notif_text">فلاش النظام سيعمل بأقصى قوة</string>
 </resources>

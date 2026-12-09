@@ -175,6 +175,18 @@ class RootTorch(private val prefs: SharedPreferences) : FlashBackend {
         return write(sb.toString())
     }
 
+    /**
+     * يرفع فلاشاً شغّله النظام إلى أقصى تيار.
+     * نكتب قيماً غير صفرية فقط، فلا تنفصل الـ triggers ويبقى النظام متحكماً.
+     */
+    fun boostSystemTorch(): Boolean {
+        if (!usable) return false
+        val sb = StringBuilder()
+        torchNodes.forEach { sb.append("echo ${it.max} > ${path(it)}\n") }
+        switchNodes.forEach { sb.append("echo 1 > ${path(it)}\n") }
+        return write(sb.toString())
+    }
+
     private fun zeros(): String {
         val sb = StringBuilder()
         switchNodes.forEach { sb.append("echo 0 > ${path(it)}\n") }

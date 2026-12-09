@@ -1,7 +1,9 @@
 package com.superflash.app
 
 import android.app.Activity
+import android.Manifest
 import android.app.AlertDialog
+import android.os.Build
 import android.os.Bundle
 import android.widget.Button
 import android.widget.CheckBox
@@ -16,6 +18,7 @@ class MainActivity : Activity() {
     private lateinit var chkAll: CheckBox
     private lateinit var txtRoot: TextView
     private lateinit var btnRepair: Button
+    private lateinit var swBoost: Switch
     private val e = FlashEngine
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -29,6 +32,14 @@ class MainActivity : Activity() {
         chkAll = findViewById(R.id.chkAll)
         txtRoot = findViewById(R.id.txtRoot)
         btnRepair = findViewById(R.id.btnRepair)
+        swBoost = findViewById(R.id.swBoost)
+        swBoost.isChecked = BoostService.isEnabled(this)
+        if (swBoost.isChecked) BoostService.setEnabled(this, true)
+        swBoost.setOnCheckedChangeListener { _, checked ->
+            if (!checked) BoostService.setEnabled(this, false)
+            else if (e.root.usable) startBoost()
+            else detectThen { if (e.root.usable) startBoost() else swBoost.isChecked = false }
+        }
 
         swRoot.isChecked = e.rootMode
         chkAll.isChecked = e.root.useAllLeds
@@ -108,6 +119,16 @@ class MainActivity : Activity() {
                 txtRoot.postDelayed({ detectThen { } }, 700)
             }
         }
+    }
+
+    private fun startBoost() {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+        }
+        BoostService.setEnabled(this, true)
+        Toast.makeText(this, R.string.boost_on_toast, Toast.LENGTH_LONG).show()
     }
 
     private fun showRootReport() {

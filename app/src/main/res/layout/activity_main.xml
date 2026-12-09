@@ -47,6 +47,20 @@
             style="@style/Hint"
             android:text="@string/root_hint" />
 
+        <Switch
+            android:id="@+id/swBoost"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/boost_switch"
+            android:textColor="#FFFFC107"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/Hint"
+            android:text="@string/boost_hint" />
+
         <Button
             android:id="@+id/btnRepair"
             style="@style/SmallButton"
