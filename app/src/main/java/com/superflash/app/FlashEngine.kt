@@ -18,6 +18,7 @@ object FlashEngine {
     private const val KEY_ROOT_LEVEL = "root_level"
     private const val KEY_ROOT = "root_enabled"
     private const val KEY_SPEED = "speed"
+    private const val KEY_ON = "torch_on"
 
     lateinit var torch: TorchController; private set
     lateinit var root: RootTorch; private set
@@ -28,7 +29,12 @@ object FlashEngine {
     val rootMode: Boolean get() = ready && prefs.getBoolean(KEY_ROOT, false) && root.usable
     val backend: FlashBackend get() = if (rootMode) root else torch
 
-    var torchOn = false; private set
+    /** نحفظ الحالة حتى يعرف الاختصار إن كان الفلاش شغّالاً حتى لو أُغلق التطبيق */
+    var torchOn = false
+        private set(v) {
+            field = v
+            if (ready) prefs.edit().putBoolean(KEY_ON, v).apply()
+        }
     var strobing = false; private set
     private var strobeLightOn = false
 
@@ -45,6 +51,7 @@ object FlashEngine {
         torch = TorchController(app)
         root = RootTorch(prefs)
         ready = true
+        torchOn = prefs.getBoolean(KEY_ON, false)
         // مزامنة إذا شُغّل/أُطفئ الفلاش من النظام
         torch.registerCallback(object : CameraManager.TorchCallback() {
             override fun onTorchModeChanged(cameraId: String, enabled: Boolean) {
@@ -86,6 +93,18 @@ object FlashEngine {
     }
 
     fun toggleTorch() = setTorch(!(torchOn || strobing))
+
+    /** للاختصار: تبديل الفلاش بأقصى قوة دون تغيير السطوع المحفوظ في السلايدر */
+    fun toggleFullPower(): Boolean {
+        if (torchOn || strobing) {
+            allOff()
+            return true
+        }
+        val ok = backend.on(maxLevel)
+        if (ok) torchOn = true
+        notifyChanged()
+        return ok
+    }
 
     fun allOff() {
         if (strobing) stopStrobeInternal()

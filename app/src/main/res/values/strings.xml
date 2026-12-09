@@ -41,4 +41,5 @@
     <string name="repair_done">تمت إعادة ربط الفلاش بالنظام. جرّب فلاش الهاتف الآن.</string>
     <string name="repair_unknown">لم أتعرف على triggers النظام. أعد تشغيل الهاتف وسيعود الفلاش.</string>
     <string name="open_app">فتح التطبيق الكامل</string>
+    <string name="quick_label">⚡ فلاش كامل</string>
 </resources>

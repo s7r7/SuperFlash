@@ -20,6 +20,23 @@
             </intent-filter>
         </activity>
 
+        <!-- اختصار "فلاش كامل": يظهر كتطبيق مستقل لاختياره في "فتح تطبيق معيّن" -->
+        <activity
+            android:name=".QuickToggleActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity="com.superflash.app.quick"
+            android:launchMode="singleInstance"
+            android:icon="@drawable/ic_flash_max"
+            android:label="@string/quick_label"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
         <!-- لوحة السلايدر: تفتح بالضغط المطوّل على زر مركز التحكم -->
         <activity
             android:name=".PanelActivity"

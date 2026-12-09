@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- أيقونة الاختصار: دائرة صفراء وبداخلها برق -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFC107"
+        android:pathData="M12,1a11,11 0,1 0,0.01 0z" />
+    <path
+        android:fillColor="#FF14161C"
+        android:pathData="M10,4v9h2.5v7l5.5,-10h-3.5l3.5,-6z" />
+</vector>
