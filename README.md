@@ -28,11 +28,21 @@ su -c 'cd /sys/class/leds; for s in led:switch_*; do echo 0 > $s/brightness; don
 echo 500 > led:torch_0/brightness; echo 500 > led:torch_1/brightness;
 for s in led:switch_*; do echo 1 > $s/brightness; done'
 ```
-إطفاء:
+إطفاء وإعادة ربط الفلاش بالنظام (ضروري، وإلا يتوقف فلاش الهاتف والكاميرا):
 ```sh
 su -c 'cd /sys/class/leds; for s in led:switch_*; do echo 0 > $s/brightness; done;
-echo 0 > led:torch_0/brightness; echo 0 > led:torch_1/brightness'
+echo 0 > led:torch_0/brightness; echo 0 > led:torch_1/brightness;
+for n in 0 1; do echo torch${n}_trigger > led:torch_$n/trigger; done;
+for n in 0 1 2; do echo switch${n}_trigger > led:switch_$n/trigger; done'
 ```
+
+## لماذا قد يتوقف فلاش النظام؟
+كتابة 0 في `brightness` تجعل الكيرنل يفصل الـ trigger الذي تستخدمه الكاميرا (مثل torch0_trigger).
+التطبيق يحفظ هذه الـ triggers ويعيدها عند كل إطفاء، وفيه زر "إصلاح فلاش النظام". إعادة تشغيل الهاتف تصلحها أيضاً.
+
+## زر مركز التحكم
+- ضغطة: تشغيل/إطفاء بآخر سطوع (ويستخدم وضع الروت إذا كان مفعّلاً).
+- ضغطة مطوّلة: لوحة فيها سلايدر السطوع والوميض والسرعة.
 
 ## ملاحظة عن "أكثر من الأقصى"
 الكيرنل يقيّد القيمة بـ `max_brightness`. تجاوزها يحتاج تعديل الـ device tree وبناء كيرنل،

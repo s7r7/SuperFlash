@@ -30,9 +30,15 @@
     <string name="root_checking">جارٍ طلب الروت وفحص الليدات…</string>
     <string name="root_denied">❌ لم تُمنح صلاحية الروت. اسمح للتطبيق من Magisk / KernelSU ثم أعد المحاولة.</string>
     <string name="root_no_nodes">لم أجد عقدة torch معروفة. العقد الموجودة:\n%1$s</string>
-    <string name="root_ok">✅ الليدات: %1$s\nالمفتاح: %2$s\n\nكل العقد:\n%3$s</string>
+    <string name="root_ok">✅ الليدات: %1$s\nالمفاتيح: %2$s\n\ntriggers النظام المحفوظة:\n%3$s\n\nكل العقد:\n%4$s</string>
     <string name="root_warn_title">تنبيه</string>
     <string name="root_warn_msg">التشغيل على أقصى تيار لفترة طويلة يسخّن الليد والجهاز. لا تتركه يعمل بأقصى سطوع لدقائق طويلة متواصلة. هل تريد المتابعة؟</string>
     <string name="root_warn_ok">متابعة</string>
     <string name="cancel">إلغاء</string>
+
+    <string name="repair">🔧 إصلاح فلاش النظام والكاميرا</string>
+    <string name="repair_hint">إذا توقف فلاش الهاتف أو فلاش الكاميرا، اضغط هنا لإعادة ربطه بالنظام. إن لم ينفع أعد تشغيل الهاتف.</string>
+    <string name="repair_done">تمت إعادة ربط الفلاش بالنظام. جرّب فلاش الهاتف الآن.</string>
+    <string name="repair_unknown">لم أتعرف على triggers النظام. أعد تشغيل الهاتف وسيعود الفلاش.</string>
+    <string name="open_app">فتح التطبيق الكامل</string>
 </resources>

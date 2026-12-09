@@ -20,6 +20,18 @@
             </intent-filter>
         </activity>
 
+        <!-- لوحة السلايدر: تفتح بالضغط المطوّل على زر مركز التحكم -->
+        <activity
+            android:name=".PanelActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Material.Dialog.NoActionBar">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+            </intent-filter>
+        </activity>
+
         <!-- زر في لوحة الإعدادات السريعة -->
         <service
             android:name=".FlashTileService"

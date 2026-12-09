@@ -19,58 +19,7 @@
             android:textSize="28sp"
             android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/txtInfo"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:textColor="#FFB0B4BE"
-            android:textSize="13sp" />
-
-        <!-- ===== الفلاش ===== -->
-        <TextView
-            style="@style/Section"
-            android:text="@string/section_torch" />
-
-        <Button
-            android:id="@+id/btnTorch"
-            style="@style/BigButton"
-            android:text="@string/torch_on" />
-
-        <TextView
-            android:id="@+id/txtLevel"
-            style="@style/Label" />
-
-        <SeekBar
-            android:id="@+id/seekLevel"
-            style="@style/Slider" />
-
-        <Button
-            android:id="@+id/btnMax"
-            style="@style/SmallButton"
-            android:text="@string/max_boost" />
-
-        <!-- ===== الوميض ===== -->
-        <TextView
-            style="@style/Section"
-            android:text="@string/section_strobe" />
-
-        <Button
-            android:id="@+id/btnStrobe"
-            style="@style/BigButton"
-            android:text="@string/strobe_start" />
-
-        <TextView
-            android:id="@+id/txtSpeed"
-            style="@style/Label" />
-
-        <SeekBar
-            android:id="@+id/seekSpeed"
-            style="@style/Slider" />
-
-        <TextView
-            style="@style/Hint"
-            android:text="@string/strobe_hint" />
+        <include layout="@layout/controls" />
 
         <!-- ===== الروت ===== -->
         <TextView
@@ -90,7 +39,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:checked="true"
             android:enabled="false"
             android:text="@string/root_all_leds"
             android:textColor="#FFFFFFFF" />
@@ -98,6 +46,15 @@
         <TextView
             style="@style/Hint"
             android:text="@string/root_hint" />
+
+        <Button
+            android:id="@+id/btnRepair"
+            style="@style/SmallButton"
+            android:text="@string/repair" />
+
+        <TextView
+            style="@style/Hint"
+            android:text="@string/repair_hint" />
 
         <TextView
             android:id="@+id/txtRoot"

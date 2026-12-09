@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- عناصر التحكم المشتركة بين التطبيق ولوحة مركز التحكم -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txtInfo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="#FFB0B4BE"
+            android:textSize="13sp" />
+
+        <!-- ===== الفلاش ===== -->
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_torch" />
+
+        <Button
+            android:id="@+id/btnTorch"
+            style="@style/BigButton"
+            android:text="@string/torch_on" />
+
+        <TextView
+            android:id="@+id/txtLevel"
+            style="@style/Label" />
+
+        <SeekBar
+            android:id="@+id/seekLevel"
+            style="@style/Slider" />
+
+        <Button
+            android:id="@+id/btnMax"
+            style="@style/SmallButton"
+            android:text="@string/max_boost" />
+
+        <!-- ===== الوميض ===== -->
+        <TextView
+            style="@style/Section"
+            android:text="@string/section_strobe" />
+
+        <Button
+            android:id="@+id/btnStrobe"
+            style="@style/BigButton"
+            android:text="@string/strobe_start" />
+
+        <TextView
+            android:id="@+id/txtSpeed"
+            style="@style/Label" />
+
+        <SeekBar
+            android:id="@+id/seekSpeed"
+            style="@style/Slider" />
+
+        <TextView
+            style="@style/Hint"
+            android:text="@string/strobe_hint" />
+
+</LinearLayout>
